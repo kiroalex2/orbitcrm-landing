@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrbitCRM — Customer relationships, beautifully simple</title>
+<meta name="description" content="OrbitCRM helps teams close more deals with a fast, intuitive CRM. Pipelines, automation, and insights in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07071a;
+    --bg-2: #0d0d26;
+    --card: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.09);
+    --text: #f2f2fa;
+    --muted: #9a9ab5;
+    --accent: #6d6bff;
+    --accent-2: #a855f7;
+    --accent-3: #ec4899;
+    --grad: linear-gradient(120deg, #6d6bff, #a855f7 55%, #ec4899);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---------- ambient glow ---------- */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+  }
+  body::before {
+    width: 640px; height: 640px;
+    top: -200px; left: -160px;
+    background: rgba(109, 107, 255, 0.22);
+  }
+  body::after {
+    width: 560px; height: 560px;
+    top: 30%; right: -200px;
+    background: rgba(168, 85, 247, 0.16);
+  }
+
+  .container { width: min(1120px, 92%); margin: 0 auto; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(7, 7, 26, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo .dot {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: var(--grad);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #fff;
+  }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn-primary {
+    background: var(--grad);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(139, 92, 246, 0.5); }
+  .btn-ghost {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+  .btn-nav { padding: 9px 20px; }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 170px 0 90px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .badge .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.7rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+  .hero h1 .grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.12rem;
+    max-width: 480px;
+    margin-bottom: 34px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-note { margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+
+  /* ---------- dashboard mockup ---------- */
+  .mockup {
+    background: linear-gradient(160deg, #141432, #0d0d26);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.04) inset;
+    transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+    transition: transform 0.5s ease;
+  }
+  .mockup:hover { transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
+  .mockup-top { display: flex; gap: 6px; margin-bottom: 18px; }
+  .mockup-top span { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-top span:nth-child(1) { background: #ff5f57; }
+  .mockup-top span:nth-child(2) { background: #febc2e; }
+  .mockup-top span:nth-child(3) { background: #28c840; }
+  .mockup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .m-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .m-card.wide { grid-column: 1 / -1; }
+  .m-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+  .m-value { font-size: 1.35rem; font-weight: 700; }
+  .m-value .up { color: #34d399; font-size: 0.75rem; font-weight: 600; margin-left: 6px; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; margin-top: 10px; }
+  .bars div {
+    flex: 1;
+    border-radius: 6px 6px 3px 3px;
+    background: var(--grad);
+    opacity: 0.85;
+    animation: grow 1.2s ease both;
+  }
+  @keyframes grow { from { height: 0; } }
+  .deal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.82rem;
+  }
+  .deal-row:last-child { border-bottom: none; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+  .pill.won { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+  .pill.talk { background: rgba(109, 107, 255, 0.15); color: #a5a3ff; }
+  .pill.hot { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
+
+  /* ---------- logos ---------- */
+  .logos { padding: 40px 0 70px; text-align: center; }
+  .logos p { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 26px; }
+  .logos-row {
+    display: flex;
+    justify-content: center;
+    gap: 52px;
+    flex-wrap: wrap;
+    color: #6f6f8f;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 90px 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 60px; }
+  .section-head .kicker {
+    color: var(--accent-2);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+  /* ---------- features ---------- */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 30px;
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+  }
+  .feature:hover {
+    transform: translateY(-6px);
+    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .feature .icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: var(--grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+  .feature h3 { font-size: 1.12rem; margin-bottom: 10px; }
+  .feature p { color: var(--muted); font-size: 0.93rem; }
+
+  /* ---------- stats ---------- */
+  .stats {
+    background: linear-gradient(120deg, rgba(109,107,255,0.10), rgba(236,72,153,0.08));
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+  }
+  .stat .num {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat .lbl { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+
+  /* ---------- testimonials ---------- */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .testi {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 30px;
+  }
+  .testi .stars { color: #fbbf24; letter-spacing: 3px; margin-bottom: 16px; font-size: 0.95rem; }
+  .testi p.quote { color: #d5d5e8; font-size: 0.97rem; margin-bottom: 24px; font-style: italic; }
+  .testi .who { display: flex; align-items: center; gap: 12px; }
+  .testi .avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .testi .who .name { font-weight: 600; font-size: 0.92rem; }
+  .testi .who .role { color: var(--muted); font-size: 0.8rem; }
+
+  /* ---------- pricing ---------- */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+  }
+  .plan {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 34px;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan.featured {
+    background: linear-gradient(170deg, rgba(109,107,255,0.14), rgba(168,85,247,0.08));
+    border-color: rgba(168, 85, 247, 0.55);
+    position: relative;
+    transform: scale(1.03);
+  }
+  .plan .tag {
+    position: absolute;
+    top: -13px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--grad);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+  .plan h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .plan .price { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; margin: 14px 0 4px; }
+  .plan .price span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+  .plan .desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 26px; }
+  .plan ul { list-style: none; margin-bottom: 30px; flex: 1; }
+  .plan ul li {
+    color: #cfcfe4;
+    font-size: 0.92rem;
+    padding: 7px 0;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .plan ul li::before { content: '✓'; color: #34d399; font-weight: 700; }
+  .plan .btn { text-align: center; }
+
+  /* ---------- CTA ---------- */
+  .cta-banner {
+    background: var(--grad);
+    border-radius: 24px;
+    padding: 70px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.22), transparent 55%);
+  }
+  .cta-banner h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; position: relative; margin-bottom: 14px; letter-spacing: -0.02em; }
+  .cta-banner p { position: relative; color: rgba(255,255,255,0.85); margin-bottom: 30px; }
+  .cta-banner .btn-light {
+    position: relative;
+    background: #fff;
+    color: #4c1d95;
+    font-weight: 700;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  }
+  .cta-banner .btn-light:hover { transform: translateY(-2px); }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--card-border);
+    padding: 60px 0 36px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+  .footer-grid p { color: var(--muted); font-size: 0.9rem; max-width: 260px; margin-top: 14px; }
+  .footer-grid h4 { font-size: 0.9rem; margin-bottom: 16px; color: var(--text); }
+  .footer-grid ul { list-style: none; }
+  .footer-grid ul li { margin-bottom: 10px; }
+  .footer-grid ul a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-grid ul a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--card-border);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    color: #6f6f8f;
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ---------- reveal animation ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding-top: 140px; text-align: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero-ctas { justify-content: center; }
+    .mockup { transform: none; margin-top: 20px; }
+    .features-grid, .testi-grid, .pricing-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+    .plan.featured { transform: none; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 68px; left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(10, 10, 30, 0.97);
+      border-bottom: 1px solid var(--card-border);
+      padding: 10px 0;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; text-align: center; }
+    .nav-links li a { display: block; padding: 14px; }
+    .nav-links .btn-nav { margin: 10px auto; }
+    .menu-toggle { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <div class="container nav-inner">
+    <div class="logo"><span class="dot">◉</span>OrbitCRM</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#testimonials">Customers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#" class="btn btn-primary btn-nav">Start free trial</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="container hero">
+  <div>
+    <span class="badge"><span class="pulse"></span> New: AI-powered lead scoring is live</span>
+    <h1>Close more deals with a CRM your team will <span class="grad">actually love</span></h1>
+    <p>OrbitCRM brings your pipeline, conversations, and automations into one fast, beautiful workspace — so reps sell more and click less.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn btn-primary">Start 14-day free trial</a>
+      <a href="#features" class="btn btn-ghost">▶ Watch demo</a>
+    </div>
+    <div class="hero-note">No credit card required · Set up in under 5 minutes</div>
+  </div>
+
+  <div class="mockup" aria-hidden="true">
+    <div class="mockup-top"><span></span><span></span><span></span></div>
+    <div class="mockup-grid">
+      <div class="m-card">
+        <div class="m-label">Revenue this month</div>
+        <div class="m-value">$248K<span class="up">▲ 18%</span></div>
+      </div>
+      <div class="m-card">
+        <div class="m-label">Open deals</div>
+        <div class="m-value">132<span class="up">▲ 12</span></div>
+      </div>
+      <div class="m-card wide">
+        <div class="m-label">Pipeline by week</div>
+        <div class="bars">
+          <div style="height:35%"></div>
+          <div style="height:55%"></div>
+          <div style="height:42%"></div>
+          <div style="height:70%"></div>
+          <div style="height:62%"></div>
+          <div style="height:88%"></div>
+          <div style="height:100%"></div>
+        </div>
+      </div>
+      <div class="m-card wide">
+        <div class="m-label">Recent deals</div>
+        <div class="deal-row"><span>Acme Corp — Enterprise</span><span class="pill hot">Negotiation</span></div>
+        <div class="deal-row"><span>Globex — Annual plan</span><span class="pill won">Won</span></div>
+        <div class="deal-row"><span>Initech — Expansion</span><span class="pill talk">Discovery</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== LOGOS ===================== -->
+<div class="container logos reveal">
+  <p>Trusted by 4,000+ revenue teams</p>
+  <div class="logos-row">
+    <span>Nimbus</span><span>Vertex°</span><span>HALCYON</span><span>pixel&amp;co</span><span>Quantiva</span><span>Driftly</span>
+  </div>
+</div>
+
+<!-- ===================== FEATURES ===================== -->
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Why OrbitCRM</div>
+      <h2>Everything you need to grow revenue</h2>
+      <p>One workspace for your entire customer journey — from first touch to renewal.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature reveal">
+        <div class="icon">⚡</div>
+        <h3>Visual pipelines</h3>
+        <p>Drag-and-drop pipelines that update in real time. See every deal's stage, value, and next step at a glance.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon">🤖</div>
+        <h3>AI lead scoring</h3>
+        <p>Automatically rank leads by likelihood to convert, so your reps spend time where it counts most.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon">🔁</div>
+        <h3>Workflow automation</h3>
+        <p>Trigger follow-ups, assignments, and Slack alerts on autopilot. Cut busywork by up to 10 hours a week.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon">✉️</div>
+        <h3>Email &amp; sequences</h3>
+        <p>Synced inbox, open tracking, and multi-step outreach sequences — without ever leaving the CRM.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon">📊</div>
+        <h3>Reports &amp; forecasting</h3>
+        <p>Accurate revenue forecasts and dashboards your whole team understands. No spreadsheet gymnastics.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="icon">🔌</div>
+        <h3>100+ integrations</h3>
+        <p>Connect Slack, Gmail, Zoom, Stripe, Zapier and more. Two-way sync that just works, out of the box.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal"><div class="num" data-count="4000" data-suffix="+">0</div><div class="lbl">Teams onboard</div></div>
+    <div class="stat reveal"><div class="num" data-count="38" data-suffix="%">0</div><div class="lbl">Avg. win-rate increase</div></div>
+    <div class="stat reveal"><div class="num" data-count="10" data-suffix="h">0</div><div class="lbl">Saved per rep / week</div></div>
+    <div class="stat reveal"><div class="num" data-count="99.99" data-suffix="%" data-decimals="2">0</div><div class="lbl">Uptime SLA</div></div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Customers</div>
+      <h2>Loved by sales teams everywhere</h2>
+      <p>Don't take our word for it — here's what teams say after switching.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We replaced three tools with OrbitCRM. Pipeline reviews that took an hour now take ten minutes."</p>
+        <div class="who">
+          <div class="avatar">SK</div>
+          <div><div class="name">Sara Kim</div><div class="role">VP of Sales, Nimbus</div></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Setup took an afternoon and our reps actually use it — that never happened with our old CRM. Win rate is up 30%."</p>
+        <div class="who">
+          <div class="avatar">MR</div>
+          <div><div class="name">Marco Reyes</div><div class="role">Head of Growth, Driftly</div></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The automations alone paid for the subscription. Follow-ups go out on time, every time, without anyone thinking about it."</p>
+        <div class="who">
+          <div class="avatar">AN</div>
+          <div><div class="name">Aisha Ndiaye</div><div class="role">COO, Halcyon</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Pricing</div>
+      <h2>Simple pricing that scales with you</h2>
+      <p>Start free, upgrade when you're ready. Cancel any time.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan reveal">
+        <h3>Starter</h3>
+        <div class="price">$15<span> /user/mo</span></div>
+        <div class="desc">For small teams getting organized.</div>
+        <ul>
+          <li>Up to 3 pipelines</li>
+          <li>2,500 contacts</li>
+          <li>Email sync &amp; tracking</li>
+          <li>Basic reports</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Start free trial</a>
+      </div>
+      <div class="plan featured reveal">
+        <span class="tag">MOST POPULAR</span>
+        <h3>Growth</h3>
+        <div class="price">$39<span> /user/mo</span></div>
+        <div class="desc">For teams ready to accelerate revenue.</div>
+        <ul>
+          <li>Unlimited pipelines &amp; contacts</li>
+          <li>AI lead scoring</li>
+          <li>Workflow automation</li>
+          <li>Sequences &amp; calling</li>
+          <li>Forecasting &amp; dashboards</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Start free trial</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <div class="desc">For organizations with advanced needs.</div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>SSO &amp; advanced permissions</li>
+          <li>Custom objects &amp; API limits</li>
+          <li>Dedicated success manager</li>
+          <li>99.99% uptime SLA</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Contact sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section>
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Ready to grow your revenue?</h2>
+      <p>Join 4,000+ teams closing more deals with OrbitCRM. Free for 14 days.</p>
+      <a href="#" class="btn btn-light">Get started — it's free</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span class="dot">◉</span>OrbitCRM</div>
+        <p>The CRM that helps growing teams sell smarter, not harder.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">API docs</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OrbitCRM, Inc. All rights reserved.</span>
+      <span>Privacy · Terms · Security</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animated stat counters
+  const counters = document.querySelectorAll('.stat .num');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      countObserver.unobserve(el);
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || 0);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => countObserver.observe(c));
+</script>
+
+</body>
+</html>
